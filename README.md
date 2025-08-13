@@ -1,6 +1,6 @@
-# Tienda Backend API
+# Tienda Backend for Koyeb Deployment
 
-This is a Flask-based backend for a store management system with PostgreSQL database.
+This is a Flask-based backend for a store management system with PostgreSQL database, configured for deployment on Koyeb.
 
 ## Features
 
@@ -74,6 +74,16 @@ The API will be available at `http://localhost:5000`.
 3. **VentaProducto** - Junction table for sales and products with quantities
 4. **Gasto** - Expense tracking with description and amount
 
-## Deployment
+## Deployment on Koyeb
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed instructions on deploying to Render.com.
+1. Create a Koyeb account at [koyeb.com](https://www.koyeb.com/)
+2. Connect your GitHub account to Koyeb
+3. Create a new Web Service:
+   - Select your repository
+   - Set the build command to: `pip install -r requirements.txt`
+   - Set the run command to: `gunicorn --bind 0.0.0.0:$PORT app:app`
+   - Add environment variables:
+     - `FLASK_ENV`: `production`
+     - `SECRET_KEY`: A long random string for security
+     - `DATABASE_URL`: Your PostgreSQL connection string
+4. If you don't have a PostgreSQL database, you can create one on Koyeb or use an external provider like Supabase or Render PostgreSQL.

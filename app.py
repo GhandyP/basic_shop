@@ -155,10 +155,12 @@ def reporte_ganancias():
         'ganancia': ganancia
     })
 
-# Health check endpoint for Render
+# Health check endpoint for Koyeb
 @app.route('/')
 def home():
     return jsonify({"message": "Tienda backend is running!"})
 
 if __name__ == '__main__':
-    app.run(debug=False, host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))
+    # Koyeb provides a PORT environment variable
+    port = int(os.environ.get('PORT', 5000))
+    app.run(debug=False, host='0.0.0.0', port=port)
